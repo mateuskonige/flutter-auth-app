@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "423781993801",
+    "project_id": "auth-tutorial-158cc",
+    "storage_bucket": "auth-tutorial-158cc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:423781993801:android:93803706d116afb2ab5e98",
+        "android_client_info": {
+          "package_name": "com.example.auth_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBWA_Ky3bzdigRai96j6iBbyat1H5dS9B4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
