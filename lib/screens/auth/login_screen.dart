@@ -5,7 +5,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class LoginScreen extends StatefulWidget {
-  LoginScreen({super.key});
+  final Function()? onTap;
+  const LoginScreen({super.key, required this.onTap});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -64,109 +65,120 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.blueGrey.shade100,
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.lock_outline, size: 96, color: Colors.blueGrey),
-
-            SizedBox(height: 12),
-
-            // welcome text
-            Text(
-              "Welcome back! Please log in with your account",
-              style: TextStyle(color: Colors.blueGrey.shade600),
-            ),
-
-            SizedBox(height: 48),
-
-            // form fields
-            InputField(
-              hintText: "E-mail",
-              controller: _emailController,
-              obscureText: false,
-            ),
-
-            SizedBox(height: 12),
-
-            InputField(
-              hintText: "Password",
-              controller: _passwordController,
-              obscureText: true,
-            ),
-
-            // forgot password link
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.end,
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsetsGeometry.all(24),
+          child: Center(
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  Icon(Icons.lock_outline, size: 84, color: Colors.blueGrey),
+
+                  SizedBox(height: 12),
+
+                  // welcome text
                   Text(
-                    "Forgot password?",
-                    style: TextStyle(color: Colors.blueGrey),
+                    "Welcome back! Please log in with your account",
+                    style: TextStyle(color: Colors.blueGrey.shade600),
+                  ),
+
+                  SizedBox(height: 48),
+
+                  // form fields
+                  InputField(
+                    hintText: "E-mail",
+                    controller: _emailController,
+                    obscureText: false,
+                  ),
+
+                  SizedBox(height: 12),
+
+                  InputField(
+                    hintText: "Password",
+                    controller: _passwordController,
+                    obscureText: true,
+                  ),
+
+                  // forgot password link
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Text(
+                        "Forgot password?",
+                        style: TextStyle(color: Colors.blueGrey),
+                      ),
+                    ],
+                  ),
+
+                  SizedBox(height: 48),
+
+                  if (_errorMessage.isNotEmpty)
+                    Text(
+                      _errorMessage,
+                      style: const TextStyle(color: Colors.red),
+                    ),
+
+                  // enter button
+                  MyButton(
+                    title: "Sign In",
+                    onTap: _isLoading ? null : signUserIn,
+                    isLoading: _isLoading,
+                  ),
+
+                  SizedBox(height: 48),
+                  // or continue with
+                  Row(
+                    children: [
+                      Expanded(child: Divider()),
+                      SizedBox(width: 12),
+                      Text(
+                        "OR CONTINUE WITH",
+                        style: TextStyle(color: Colors.blueGrey.shade400),
+                      ),
+                      SizedBox(width: 12),
+                      Expanded(child: Divider()),
+                    ],
+                  ),
+
+                  SizedBox(height: 48),
+
+                  // google apple
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SquareTile(imageName: "lib/assets/g_logo.png"),
+                      SizedBox(width: 24),
+                      SquareTile(imageName: "lib/assets/apple_logo.png"),
+                    ],
+                  ),
+
+                  SizedBox(height: 48),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        "Not a member?",
+                        style: TextStyle(color: Colors.blueGrey.shade600),
+                      ),
+                      SizedBox(width: 4),
+                      GestureDetector(
+                        onTap: widget.onTap,
+                        child: Text(
+                          "Register now!",
+                          style: TextStyle(
+                            color: Colors.blue,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
-
-            SizedBox(height: 48),
-
-            if (_errorMessage.isNotEmpty)
-              Text(_errorMessage, style: const TextStyle(color: Colors.red)),
-
-            // enter button
-            MyButton(onTap: _isLoading ? null : signUserIn),
-
-            SizedBox(height: 48),
-            // or continue with
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0),
-              child: Row(
-                children: [
-                  Expanded(child: Divider()),
-                  SizedBox(width: 12),
-                  Text(
-                    "OR CONTINUE WITH",
-                    style: TextStyle(color: Colors.blueGrey.shade400),
-                  ),
-                  SizedBox(width: 12),
-                  Expanded(child: Divider()),
-                ],
-              ),
-            ),
-
-            SizedBox(height: 48),
-
-            // google apple
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SquareTile(imageName: "lib/assets/g_logo.png"),
-                SizedBox(width: 24),
-                SquareTile(imageName: "lib/assets/apple_logo.png"),
-              ],
-            ),
-
-            SizedBox(height: 48),
-
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  "Not a member?",
-                  style: TextStyle(color: Colors.blueGrey.shade600),
-                ),
-                SizedBox(width: 4),
-                Text(
-                  "Register now!",
-                  style: TextStyle(
-                    color: Colors.blue,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
-            ),
-          ],
+          ),
         ),
       ),
     );

@@ -1,4 +1,4 @@
-import 'package:auth_app/screens/auth/login_screen.dart';
+import 'package:auth_app/screens/auth/login_or_register_screen.dart';
 import 'package:auth_app/screens/home_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -14,7 +14,7 @@ class AuthGate extends StatelessWidget {
         if (snapshot.hasData) {
           return HomeScreen();
         } else {
-          return LoginScreen();
+          return LoginOrRegisterScreen();
         }
       },
     );
