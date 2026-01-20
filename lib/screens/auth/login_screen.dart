@@ -1,6 +1,7 @@
 import 'package:auth_app/components/form/input_field.dart';
 import 'package:auth_app/components/form/my_button.dart';
 import 'package:auth_app/components/square_tile.dart';
+import 'package:auth_app/services/firebase_google_auth.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -147,9 +148,15 @@ class _LoginScreenState extends State<LoginScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      SquareTile(imageName: "lib/assets/g_logo.png"),
+                      SquareTile(
+                        imageName: "lib/assets/g_logo.png",
+                        onTap: () => FirebaseGoogleAuth().signInWithGoogle(),
+                      ),
                       SizedBox(width: 24),
-                      SquareTile(imageName: "lib/assets/apple_logo.png"),
+                      SquareTile(
+                        imageName: "lib/assets/apple_logo.png",
+                        onTap: () {},
+                      ),
                     ],
                   ),
 

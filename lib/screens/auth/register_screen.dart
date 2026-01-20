@@ -152,9 +152,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      SquareTile(imageName: "lib/assets/g_logo.png"),
+                      SquareTile(
+                        imageName: "lib/assets/g_logo.png",
+                        onTap: () {},
+                      ),
                       SizedBox(width: 24),
-                      SquareTile(imageName: "lib/assets/apple_logo.png"),
+                      SquareTile(
+                        imageName: "lib/assets/apple_logo.png",
+                        onTap: () {},
+                      ),
                     ],
                   ),
 
